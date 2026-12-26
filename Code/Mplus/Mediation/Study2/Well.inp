@@ -1,0 +1,21 @@
+TITLE: Study 2, Well, fixed sample standardization;
+DATA: FILE=Well.dat;
+VARIABLE: NAMES=x p r age gen y;
+ANALYSIS: ESTIMATOR=ML; BOOTSTRAP=5000; BSEED=20261010;
+MODEL:
+ p ON x (a1);
+ r ON x (a2);
+ p r ON age gen;
+ p WITH r;
+ y ON x (c);
+ y ON p (b1);
+ y ON r (b2);
+ y ON age gen;
+MODEL CONSTRAINT:
+ NEW(vp vr combined direct total);
+ vp=a1*b1;
+ vr=a2*b2;
+ combined=vp+vr;
+ direct=c;
+ total=direct+combined;
+OUTPUT: CINTERVAL(BOOTSTRAP);

@@ -1,0 +1,6 @@
+Output/
+__pycache__/
+*.out
+*.dat
+*.pyc
+.venv/
